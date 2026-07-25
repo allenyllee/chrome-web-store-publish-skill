@@ -1,0 +1,4 @@
+interface:
+  display_name: "Chrome Web Store Publish"
+  short_description: "Prepare, validate, and submit browser extensions"
+  default_prompt: "Use $chrome-web-store-publish to prepare and publish this extension to the Chrome Web Store."
