@@ -1,6 +1,6 @@
 ---
 name: chrome-web-store-publish
-description: Prepare, validate, package, document, upload, and submit Manifest V3 browser extensions to the Chrome Web Store. Use when Codex needs to assess store readiness, create listing assets and privacy disclosures, build a production ZIP, operate the Chrome Web Store Developer Dashboard in an existing signed-in browser session, diagnose submission blockers, submit after explicit confirmation, or maintain the repository artifacts needed for future store releases.
+description: Prepare, validate, package, document, upload, and submit Manifest V3 browser extensions to the Chrome Web Store. Use when Codex needs to assess store readiness, create listing assets and privacy disclosures, build a production ZIP, operate the Chrome Web Store Developer Dashboard in an existing signed-in browser session, configure or diagnose automated GitHub Actions publishing, recover safely from partial release runs, submit after explicit confirmation, or maintain repository artifacts for future releases.
 ---
 
 # Chrome Web Store Publish
@@ -93,6 +93,37 @@ Verify the final ZIP itself:
 Treat deprecation or bundle-size warnings separately from failures and report
 them accurately.
 
+## Automate publishing safely
+
+Read [references/github-actions-publishing.md](references/github-actions-publishing.md)
+before creating, changing, triggering, or diagnosing a tag-driven Chrome Web
+Store release.
+
+Treat a tag push that automatically uploads and submits as the final
+**Submit for review** action. Obtain explicit user confirmation immediately
+before pushing that tag, even when the user previously authorized commits,
+builds, draft uploads, or release preparation.
+
+Before triggering an automated release, verify:
+
+- the package, lockfile, production manifests, and tag use the same version;
+- the tagged commit belongs to the intended release branch;
+- local HEAD, the remote release branch, and the proposed tag resolve as
+  intended;
+- the exact ZIP to be uploaded passed package validation;
+- required repository secrets and variables exist without revealing them.
+
+Preserve the validated ZIP as a workflow artifact and upload that exact file.
+After the workflow finishes, verify the Store API result itself, including the
+item ID, uploaded version, upload state, submission state, and publication
+mode. A green workflow alone is not sufficient evidence of submission.
+
+Never move or reuse a release tag after its package may have reached the Store.
+Only move an unpublished tag after inspecting the failed run and proving the
+build, upload, and submission steps were skipped. If upload was attempted or
+succeeded, follow the recovery matrix in the reference and prefer a new
+version when Store state is uncertain.
+
 ## Prepare listing and review material
 
 Read [references/dashboard-fields.md](references/dashboard-fields.md) before
@@ -142,6 +173,9 @@ Before submission, report:
 Stop and obtain explicit user confirmation immediately before the final
 **Submit for review** action. A previous request to prepare, upload, or “finish”
 does not satisfy this gate.
+
+For automated publishing, the final confirmation must occur immediately before
+the tag push or workflow dispatch that can submit the item.
 
 After confirmation:
 

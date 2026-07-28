@@ -16,6 +16,8 @@ dashboard as a one-off manual checklist.
 - build and inspect the final production ZIP;
 - work with the Chrome Web Store Developer Dashboard;
 - diagnose email, privacy-policy, asset, and submission blockers;
+- create and diagnose tag-driven GitHub Actions publishing workflows;
+- preserve validated release artifacts and recover safely from partial runs;
 - verify submission success and record the resulting item status;
 - clean up and version the release materials needed for future updates.
 
@@ -78,13 +80,17 @@ $chrome-web-store-publish check the current submission blockers and status.
 ├── agents/
 │   └── openai.yaml
 └── references/
-    └── dashboard-fields.md
+    ├── dashboard-fields.md
+    └── github-actions-publishing.md
 ```
 
 - `SKILL.md` contains the core release and safety workflow.
 - `agents/openai.yaml` provides Codex UI metadata.
 - `references/dashboard-fields.md` contains dashboard-specific preparation and
   validation guidance.
+- `references/github-actions-publishing.md` covers automated release gates,
+  browser-test reliability, tag safety, artifact traceability, and failure
+  recovery.
 
 Chrome Web Store requirements can change. The skill instructs Codex to verify
 current policy wording, field requirements, dimensions, and deadlines against
